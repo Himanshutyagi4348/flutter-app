@@ -1,20 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:newapp/screens/home_page.dart';
 import 'package:newapp/screens/login_page.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:newapp/utils/routes.dart';
 
 void main() {
-  runApp(MaterialApp(
-    // home: Myapp(),
-     themeMode: ThemeMode.dark,
-      theme: ThemeData(primarySwatch: Colors.deepPurple),
-      darkTheme: ThemeData(
-        brightness: Brightness.light,
-        primarySwatch: Colors.red
+  runApp(
+    MaterialApp(
+      themeMode: ThemeMode.light,
+
+      theme: ThemeData(
+        primaryColor:  Colors.white,
       ),
-      initialRoute: "/",
-     routes: {
-      "/": (context) => Myapp(),
-      "/login":(context) => loginPage()
-      },
-  ));
+
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        primaryColor: Colors.white,
+       
+      ),
+
+      initialRoute: "/login",
+      routes: {
+        Myroutes.homeroute: (context) => Myapp()
+      , Myroutes.loginroute: (context) => loginPage()},
+    ),
+  );
 }

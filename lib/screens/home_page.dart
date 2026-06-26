@@ -7,7 +7,7 @@ class Myapp extends StatelessWidget {
       appBar: AppBar(
         title: Text("Catelog App"),
         centerTitle: true,
-        backgroundColor: Colors.blue,
+        backgroundColor: Colors.deepPurpleAccent,
         foregroundColor: Colors.white,
       ),
       body: Center(child: Container(child: Text("welcome to flutter"))),

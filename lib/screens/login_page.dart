@@ -10,7 +10,9 @@ class loginPage extends StatefulWidget {
 }
 
 class _loginPageState extends State<loginPage> {
-    String name = "";
+  String name = "";
+  final _formkey = GlobalKey<FormState>();
+  movetohome(BuildContext context) {}
   @override
   Widget build(BuildContext context) {
     return Material(
@@ -31,65 +33,87 @@ class _loginPageState extends State<loginPage> {
 
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-            child: Column(
-              children: [
-                SizedBox(height: 40),
-                TextField(
-                  decoration: InputDecoration(
-                    hintText: "Enter Username",
-                    labelText: "username",
-                  ),
-                  onChanged: (value) {
-                    setState(() {
-                    name = value;
-                    });
-                  },
-                ),
-                SizedBox(height: 40),
-                TextField(
-                  obscureText: true,
-                  decoration: InputDecoration(
-                    hintText: "Enter Password",
-                    labelText: "password",
-                  ),
-                ),
-                SizedBox(height: 20),
+            child: Form(
+              key: _formkey,
+              child: Column(
+                children: [
+                  SizedBox(height: 40),
+                  TextFormField(
+                    decoration: InputDecoration(
+                      hintText: "Enter Username",
+                      labelText: "username",
+                    ),
+                    onChanged: (value) {
+                      setState(() {
+                        name = value;
+                      });
+                    },
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "please enter the username";
+                      } else if (value.length < 6) {
+                        return "password length should be 6";
+                      }
 
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.pushNamed(context, Myroutes.homeroute);
-                      },
-                      child: Text("Login"),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(
-                          255,
-                          127,
-                          38,
-                          252,
-                        ),
-                        foregroundColor: Colors.white,
-                      ),
+                      return null;
+                    },
+                  ),
+                  SizedBox(height: 40),
+                  TextFormField(
+                    obscureText: true,
+                    decoration: InputDecoration(
+                      hintText: "Enter Password",
+                      labelText: "password",
                     ),
-                    SizedBox(width: 20),
-                    ElevatedButton(
-                      onPressed: () {},
-                      child: Text("Register"),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color.fromARGB(
-                          255,
-                          127,
-                          38,
-                          252,
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "password length should be 6";
+                      }
+
+                      return null;
+                    },
+                  ),
+
+                  SizedBox(height: 20),
+
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                           if (_formkey.currentState!.validate()) {
+                            Navigator.pushNamed(context, Myroutes.homeroute);
+                          }
+                        },
+                        child: Text("Login"),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color.fromARGB(
+                            255,
+                            127,
+                            38,
+                            252,
+                          ),
+                          foregroundColor: Colors.white,
                         ),
-                        foregroundColor: Colors.white,
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                      SizedBox(width: 20),
+                      ElevatedButton(
+                        onPressed: () {},
+                        child: Text("Register"),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color.fromARGB(
+                            255,
+                            127,
+                            38,
+                            252,
+                          ),
+                          foregroundColor: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ],

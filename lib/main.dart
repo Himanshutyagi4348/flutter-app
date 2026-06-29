@@ -18,9 +18,11 @@ void main() {
         primaryColor: Colors.white,
        
       ),
+      debugShowCheckedModeBanner: false,
 
-      initialRoute: "/login",
+      initialRoute: Myroutes.homeroute,
       routes: {
+        "/":(context) => loginPage(),
         Myroutes.homeroute: (context) => Myapp()
       , Myroutes.loginroute: (context) => loginPage()},
     ),
